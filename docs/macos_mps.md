@@ -40,17 +40,25 @@ packages, and MPS as available.
 
 ## MPS synthesis smoke test
 
-Use a clean reference recording and an explicit output path:
+The following command uses the absolute paths of the locally verified checkout,
+existing reference recording, model directory, and output file. It can be
+copied directly into Terminal:
 
 ```bash
-PYTORCH_ENABLE_MPS_FALLBACK=1 uv run indextts2 synth \
+mkdir -p /Volumes/Data/Github/index-tts-update/outputs
+
+PYTORCH_ENABLE_MPS_FALLBACK=1 \
+  /Volumes/Data/Github/index-tts-update/.venv/bin/indextts2 synth \
   --text "你好，IndexTTS2 更新完成。" \
-  --voice /absolute/path/to/reference.wav \
-  --output outputs/mps-smoke.wav \
-  --model-dir checkpoints \
+  --voice /Volumes/Data/Github/index-tts/voiceReference.mp3 \
+  --output /Volumes/Data/Github/index-tts-update/outputs/mps-smoke.wav \
+  --model-dir /Volumes/Data/Github/index-tts-update/checkpoints \
   --device mps \
   --fp16
 ```
+
+For another checkout or reference recording, replace those four absolute paths
+while keeping the same command options.
 
 `PYTORCH_ENABLE_MPS_FALLBACK=1` permits individual unsupported operators to run
 on CPU while the supported workload remains on MPS. Do not disable PyTorch's
