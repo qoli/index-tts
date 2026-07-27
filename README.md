@@ -12,6 +12,11 @@
 ## The repository history has been reset. Please delete your local copy and re-clone.
 ## （仓库历史已重置。请删除本地副本并重新克隆。）
 
+> [!NOTE]
+> This fork tracks the latest official IndexTTS2 code and adds locally verified
+> macOS maintenance support. Apple Silicon users should follow
+> [the macOS/MPS guide](docs/macos_mps.md) instead of installing CUDA-only extras.
+
 ## 👉🏻 IndexTTS2 👈🏻
 
 <center><h3>IndexTTS2: A Breakthrough in Emotionally Expressive and Duration-Controlled Auto-Regressive Zero-Shot Text-to-Speech</h3></center>
